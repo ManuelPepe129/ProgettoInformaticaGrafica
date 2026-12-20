@@ -24,28 +24,24 @@
 #define DYNAMIC				(unsigned int)1
 #define CONST_INSTANCES		(unsigned int)2 //  10
 #define NO_TEX				(unsigned int)4	// 100
-#define NO_COLLISION			(unsigned int)8	// 1000
+// NO_COLLISION is a per-instance state flag: see physics/rigidbody.h
 
 class Scene; // forward declaration
 
 class Model {
 public:
-	
-	
-
 	std::vector<Mesh> meshes;
 	std::vector<BoundingRegion> boundingRegions;
 
 	std::vector<RigidBody*> instances;
 
 	//unsigned int maxNoInstances;
-	
 
 	unsigned int switches;
 
 	Model(std::string id, BoundTypes boundType, unsigned int flags = 0);
 
-	~Model();
+	virtual ~Model();
 
 	// initialize method
 	virtual void init();

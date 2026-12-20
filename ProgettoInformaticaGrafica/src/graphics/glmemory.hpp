@@ -93,18 +93,19 @@ public:
 	}
 
 	// bind
-	void bind() {
+	void bind() const {
 		glBindVertexArray(val);
 	}
 
 	// draw arrays
-	void draw(GLenum mode, GLuint first, GLuint count) {
-		glDrawArrays(mode, first, count);
+	static void draw(const GLenum mode, const GLuint first, const GLuint count) {
+		glDrawArrays(mode, static_cast<GLint>(first), static_cast<GLint>(count));
 	}
 
 	// draw
-	void draw(GLenum mode, GLuint count, GLenum type, GLint indices, GLuint instancecount = 1) {
-		glDrawElementsInstanced(mode, count, type, (void*)indices, instancecount);
+	// indices = byte offset into the bound EBO (pointer-sized, as OpenGL expects)
+	static void draw(const GLenum mode, const GLuint count, const GLenum type, const GLintptr indices, const GLuint instanceCount = 1) {
+		glDrawElementsInstanced(mode, static_cast<GLsizei>(count), type, reinterpret_cast<const void*>(indices), static_cast<GLsizei>(instanceCount));
 	}
 
 	// cleanup

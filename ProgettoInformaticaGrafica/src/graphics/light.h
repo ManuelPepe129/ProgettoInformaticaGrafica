@@ -14,7 +14,7 @@ struct DirLight {
 	glm::vec4 diffuse;
 	glm::vec4 specular;
 
-	void render(Shader shader);
+	void render(Shader shader) const;
 };
 
 struct PointLight {
@@ -32,7 +32,7 @@ struct PointLight {
 	glm::vec4 diffuse;
 	glm::vec4 specular;
 
-	void render(Shader shader, int idx);
+	void render(Shader shader, int idx) const;
 };
 
 struct SpotLight {
@@ -59,7 +59,7 @@ struct SpotLight {
 	glm::vec4 diffuse;
 	glm::vec4 specular;
 
-	void render(Shader shader, int idx);
+	void render(Shader shader, int idx) const;
 };
 
 #endif

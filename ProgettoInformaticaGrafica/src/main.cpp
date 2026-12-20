@@ -58,11 +58,11 @@ struct Path {
 
 //Joystick mainJ(0);
 
-Camera cam;
+static Camera cam;
 
-void processInput(double dt, Player* scene);
+static void processInput(double dt, Player* player);
 
-std::ostream& operator <<(std::ostream& out, const glm::vec3& v) {
+static std::ostream& operator <<(std::ostream& out, const glm::vec3& v) {
 	out << "glm::vec3(" << v.x << ", " << v.y
 		<< ", " << v.z << ")";
 	return out;
@@ -177,11 +177,11 @@ int main()
 		Box box;
 		box.init();
 
-		Player* player = new Player(menu.getPlayerName(), &scene);
+		auto* player = new Player(menu.getPlayerName(), &scene);
 		player->setPlayerCamera(&cam);
 		scene.addEntity(player);
 
-		std::vector<Path> enemyPaths =
+		std::vector enemyPaths =
 		{
 			//Path{glm::vec3(-10.0f, 0.0f, 0.0f), glm::vec3(10.0f, 0.0f, 0.0f)},
 			Path{glm::vec3(-13.4f, 0.0f, 4.0f), glm::vec3(11.6f, 0.0f, 4.0f)},
@@ -224,7 +224,7 @@ int main()
 		enemyModel.loadModel("assets/models/monster/scene.glb");
 		for (int i = 0; i < enemyPaths.size(); ++i)
 		{
-			Enemy* enemy = new Enemy(enemyModel.getId(), &scene);
+			auto* enemy = new Enemy(enemyModel.getId(), &scene);
 			scene.registerModel(&enemyModel);
 			enemy->init(glm::vec3(1.0f), 1.0f, enemyPaths[i].start);
 			enemy->setPath(enemyPaths[i].start, enemyPaths[i].end);
@@ -245,9 +245,9 @@ int main()
 			glm::vec3(0.0f,  0.0f, -3.0f)
 		};
 
-		glm::vec4 ambient = glm::vec4(0.05f, 0.05f, 0.05f, 1.0f);
-		glm::vec4 diffuse = glm::vec4(0.8f, 0.8f, 0.8f, 1.0f);
-		glm::vec4 specular = glm::vec4(1.0f);
+		auto ambient = glm::vec4(0.05f, 0.05f, 0.05f, 1.0f);
+		auto diffuse = glm::vec4(0.8f, 0.8f, 0.8f, 1.0f);
+		auto specular = glm::vec4(1.0f);
 		float k0 = 1.0f;
 		float k1 = 0.09f;
 		float k2 = 0.032f;

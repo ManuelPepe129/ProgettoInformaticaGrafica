@@ -5,7 +5,7 @@ DirLight::DirLight(glm::vec3 direction, glm::vec4 ambient, glm::vec4 diffuse, gl
 {
 }
 
-void DirLight::render(Shader shader) {
+void DirLight::render(Shader shader) const {
 	shader.set3Float("dirLight.direction", direction);
 	shader.set4Float("dirLight.ambient", ambient);
 	shader.set4Float("dirLight.diffuse", diffuse);
@@ -17,8 +17,8 @@ PointLight::PointLight(glm::vec3 position, float k0, float k1, float k2, glm::ve
 {
 }
 
-void PointLight::render(Shader shader, int idx) {
-	std::string name = "pointLights[" + std::to_string(idx) + "]";
+void PointLight::render(Shader shader, const int idx) const {
+	const std::string name = "pointLights[" + std::to_string(idx) + "]";
 	shader.set3Float(name + ".position", position);
 
 	shader.setFloat(name + ".k0", k0);
@@ -35,8 +35,8 @@ SpotLight::SpotLight(glm::vec3 position, glm::vec3 direction, float cutOff, floa
 {
 }
 
-void SpotLight::render(Shader shader, int idx) {
-	std::string name = "spotLights[" + std::to_string(idx) + "]";
+void SpotLight::render(Shader shader, const int idx) const {
+	const std::string name = "spotLights[" + std::to_string(idx) + "]";
 	shader.set3Float(name + ".position", position);
 	shader.set3Float(name + ".direction", direction);
 
