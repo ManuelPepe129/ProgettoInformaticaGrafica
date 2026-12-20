@@ -78,7 +78,7 @@ void Scene::checkCollision(double dt)
 	for (int i = 0; i < objects.size(); ++i)
 	{
 		BoundingRegion br = objects[i];
-		if (!States::isActive(&instances[br.instance->instanceId]->state, INSTANCE_DEAD) && !States::isActive(&instances[br.instance->instanceId]->state, (unsigned char)NO_COLLISION))
+		if (!States::isActive(&instances[br.instance->instanceId]->state, INSTANCE_DEAD) && !States::isActive(&instances[br.instance->instanceId]->state, NO_COLLISION))
 		{
 			if (States::isActive(&br.instance->state, INSTANCE_MOVED))
 			{
@@ -419,7 +419,7 @@ void Scene::addToPending(RigidBody* instance)
 	{
 		br.instance = instance;
 		br.transform();
-		if (!States::isActive(&instance->state, (unsigned char)NO_COLLISION))
+		if (!States::isActive(&instance->state, NO_COLLISION))
 		{
 			objects.push_back(br);
 		}
@@ -464,7 +464,7 @@ void Scene::updateBoundings(double dt)
 {
 	for (BoundingRegion br : objects)
 	{
-		if (!States::isActive(&br.instance->state, (unsigned char)NO_COLLISION))
+		if (!States::isActive(&br.instance->state, NO_COLLISION))
 		{
 			if (States::isActive(&br.instance->state, INSTANCE_MOVED))
 			{

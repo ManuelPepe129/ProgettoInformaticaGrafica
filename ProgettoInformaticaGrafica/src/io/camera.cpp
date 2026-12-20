@@ -65,9 +65,10 @@ void Camera::updateCameraPos(CameraDirection direction, double dt) {
 	}
 
 	// TODO: scommentare
-#if !DEBUG
-	cameraPos.y = 0.0f;
-#endif
+	if constexpr (!DEBUG_FREE_CAMERA)
+	{
+		cameraPos.y = 0.0f;
+	}
 
 	hasMoved = true;
 }
@@ -98,9 +99,10 @@ void Camera::revertCameraPos(double dt)
 		}
 	}
 	lastDirections.clear();
-#if !DEBUG
-	cameraPos.y = 0.0f;
-#endif // !DEBUG
+	if constexpr (!DEBUG_FREE_CAMERA)
+	{
+		cameraPos.y = 0.0f;
+	}
 	hasMoved = false;
 	
 }

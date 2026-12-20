@@ -3,7 +3,7 @@
 #include "entitybase.h"
 #include "../physics/environment.h"
 
-#define EnemySeeDistance 15.0f
+inline constexpr float EnemySeeDistance = 15.0f;
 
 class Enemy :
     public EntityBase

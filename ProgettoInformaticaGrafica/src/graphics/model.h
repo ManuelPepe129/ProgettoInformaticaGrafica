@@ -20,10 +20,10 @@
 #include "../algorithms/bounds.h"
 #include "material.h"
 
-// model switches
-#define DYNAMIC				(unsigned int)1
-#define CONST_INSTANCES		(unsigned int)2 //  10
-#define NO_TEX				(unsigned int)4	// 100
+// model switches (bits of Model::switches)
+inline constexpr unsigned int DYNAMIC			= 0b001;
+inline constexpr unsigned int CONST_INSTANCES	= 0b010;
+inline constexpr unsigned int NO_TEX			= 0b100;
 // NO_COLLISION is a per-instance state flag: see physics/rigidbody.h
 
 class Scene; // forward declaration

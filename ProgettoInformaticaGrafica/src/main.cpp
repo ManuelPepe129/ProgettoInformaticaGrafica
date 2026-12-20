@@ -162,9 +162,9 @@ int main()
 		painting.loadModel("assets/models/paintings/deChirico/DeChirico.obj");
 		scene.registerModel(&painting);
 		//scene.generateInstance(painting.id, glm::vec3(.20f), 1.0f, glm::vec3(0.0f), glm::vec3(glm::pi<float>()/2.0f,0.0f, glm::pi<float>()));
-		States::activate(&scene.generateInstance(painting.getId(), glm::vec3(.20f), 1.0f, glm::vec3(20.0f, 0.2f, -1.7f), glm::vec3(glm::pi<float>() / 2.0f, 0.0f, glm::pi<float>()))->state, (unsigned char)NO_COLLISION);
-		States::activate(&scene.generateInstance(painting.getId(), glm::vec3(.20f), 1.0f, glm::vec3(24.4f, 0.2f, -18.0f), glm::vec3(glm::pi<float>() / 2.0f, glm::pi<float>(), glm::pi<float>()))->state, (unsigned char)NO_COLLISION);
-		States::activate(&scene.generateInstance(painting.getId(), glm::vec3(.20f), 1.0f, glm::vec3(-25.5f, 0.2f, -21.8), glm::vec3(glm::pi<float>() / 2.0f, 0.0f, glm::pi<float>()))->state, (unsigned char)NO_COLLISION);
+		States::activate(&scene.generateInstance(painting.getId(), glm::vec3(.20f), 1.0f, glm::vec3(20.0f, 0.2f, -1.7f), glm::vec3(glm::pi<float>() / 2.0f, 0.0f, glm::pi<float>()))->state, NO_COLLISION);
+		States::activate(&scene.generateInstance(painting.getId(), glm::vec3(.20f), 1.0f, glm::vec3(24.4f, 0.2f, -18.0f), glm::vec3(glm::pi<float>() / 2.0f, glm::pi<float>(), glm::pi<float>()))->state, NO_COLLISION);
+		States::activate(&scene.generateInstance(painting.getId(), glm::vec3(.20f), 1.0f, glm::vec3(-25.5f, 0.2f, -21.8), glm::vec3(glm::pi<float>() / 2.0f, 0.0f, glm::pi<float>()))->state, NO_COLLISION);
 
 		Model axe("axe", BoundTypes::AABB, DYNAMIC);
 		axe.loadModel("assets/models/axe/axe.obj");
@@ -289,7 +289,7 @@ int main()
 			scene.update(dt);
 
 			// process input
-			scene.processInput(dt);
+			scene.processInput(static_cast<float>(dt));
 			processInput(dt, player);
 
 			//player.render(dt);

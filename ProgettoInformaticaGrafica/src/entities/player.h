@@ -1,10 +1,9 @@
 #pragma once
 
 #include "entitybase.h"
+#include "../io/camera.h"
 #include "../io/joystick.h"
 #include "../physics/environment.h"
-
-#define DEBUG 0
 
 class Player : public EntityBase
 {

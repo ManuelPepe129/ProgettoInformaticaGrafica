@@ -4,9 +4,10 @@
 #include <glm/glm.hpp>
 #include <string>
 
-#define INSTANCE_DEAD	(unsigned char)0b00000001
-#define INSTANCE_MOVED	(unsigned char)0b00000010
-#define NO_COLLISION	(unsigned char)0b00000100
+// instance state flags (bits of RigidBody::state)
+inline constexpr unsigned char INSTANCE_DEAD	= 0b00000001;
+inline constexpr unsigned char INSTANCE_MOVED	= 0b00000010;
+inline constexpr unsigned char NO_COLLISION		= 0b00000100;
 
 class RigidBody {
 public:

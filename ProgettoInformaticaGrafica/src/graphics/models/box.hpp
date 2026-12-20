@@ -15,7 +15,7 @@
 #include "../../algorithms/bounds.h"
 #include "../shader.h"
 
-#define UPPER_BOUND 200
+inline constexpr int UPPER_BOUND = 200;	// max instances per instance buffer
 
 class Box {
 public:

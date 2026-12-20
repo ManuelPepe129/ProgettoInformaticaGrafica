@@ -7,7 +7,8 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <vector>
 
-#define DEBUG 0
+// debug free-fly camera: no height lock, Space/Left Shift move up and down
+inline constexpr bool DEBUG_FREE_CAMERA = false;
 
 enum class CameraDirection {
 	NONE = 0,
