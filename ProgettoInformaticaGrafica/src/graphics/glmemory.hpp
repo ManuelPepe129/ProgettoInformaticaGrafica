@@ -5,6 +5,7 @@
 #include <GLFW/glfw3.h>
 
 #include <map>
+#include <string>
 
 /*
 	class for buffer objects
@@ -78,8 +79,8 @@ public:
 	// value/location
 	GLuint val;
 
-	// map of names to buffers
-	std::map<const char*, BufferObject> buffers;
+	// map of names to buffers (keyed by text: identical literals may have different addresses)
+	std::map<std::string, BufferObject> buffers;
 
 	// get buffer (override [])
 	BufferObject& operator[](const char* key) {

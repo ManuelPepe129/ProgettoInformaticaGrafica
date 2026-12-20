@@ -5,7 +5,7 @@
 #include "../algorithms/states.hpp"
 
 
-Model::Model(std::string id, BoundTypes BoundType, unsigned int flags)
+Model::Model(std::string id, BoundTypes boundType, unsigned int flags)
 	: id(id), boundType(boundType), switches(flags), currentNoInstances(0)
 { }
 
