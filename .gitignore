@@ -341,3 +341,7 @@ ASALocalRun/
 
 # BeatPulse healthcheck temp database
 healthchecksdb
+
+# CMake build output
+out/
+cmake-build-*/
