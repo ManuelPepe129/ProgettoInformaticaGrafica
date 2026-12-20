@@ -36,11 +36,6 @@ include_directories(Linking/lib)
 include_directories(Linking/lib/GLFW)
 include_directories(Linking/lib/freetype)
 
-target_link_libraries(Linking/lib/freetype/freetype.lib
-        Linking/lib/assimp/assimp-vc142-mtd.lib
-        Linking/lib/GLFW/glfw3.lib
-        Linking/lib/opengl32.lib)
-
 add_executable(ProgettoInformaticaGrafica
         Linking/include/assimp/Compiler/poppack1.h
         Linking/include/assimp/Compiler/pstdint.h
@@ -650,14 +645,21 @@ add_executable(ProgettoInformaticaGrafica
         ProgettoInformaticaGrafica/lib/stb.cpp
         ProgettoInformaticaGrafica/src/algorithms/bounds.cpp
         ProgettoInformaticaGrafica/src/algorithms/bounds.h
+        ProgettoInformaticaGrafica/src/algorithms/durationlogger.cpp
+        ProgettoInformaticaGrafica/src/algorithms/durationlogger.h
+        ProgettoInformaticaGrafica/src/algorithms/list.hpp
         ProgettoInformaticaGrafica/src/algorithms/states.hpp
-        ProgettoInformaticaGrafica/src/entities/movingentity.cpp
-        ProgettoInformaticaGrafica/src/entities/movingentity.h
+        ProgettoInformaticaGrafica/src/algorithms/trie.hpp
+        ProgettoInformaticaGrafica/src/entities/enemy.cpp
+        ProgettoInformaticaGrafica/src/entities/enemy.h
+        ProgettoInformaticaGrafica/src/entities/entitybase.cpp
+        ProgettoInformaticaGrafica/src/entities/entitybase.h
+        ProgettoInformaticaGrafica/src/entities/player.cpp
+        ProgettoInformaticaGrafica/src/entities/player.h
         ProgettoInformaticaGrafica/src/graphics/models/box.hpp
         ProgettoInformaticaGrafica/src/graphics/models/cube.hpp
-        ProgettoInformaticaGrafica/src/graphics/models/gun.hpp
         ProgettoInformaticaGrafica/src/graphics/models/lamp.hpp
-        ProgettoInformaticaGrafica/src/graphics/models/modelarray.hpp
+        ProgettoInformaticaGrafica/src/graphics/models/plane.hpp
         ProgettoInformaticaGrafica/src/graphics/models/sphere.hpp
         ProgettoInformaticaGrafica/src/graphics/glmemory.hpp
         ProgettoInformaticaGrafica/src/graphics/light.cpp
@@ -668,7 +670,6 @@ add_executable(ProgettoInformaticaGrafica
         ProgettoInformaticaGrafica/src/graphics/mesh.h
         ProgettoInformaticaGrafica/src/graphics/model.cpp
         ProgettoInformaticaGrafica/src/graphics/model.h
-        ProgettoInformaticaGrafica/src/graphics/modelArray.hpp
         ProgettoInformaticaGrafica/src/graphics/shader.cpp
         ProgettoInformaticaGrafica/src/graphics/shader.h
         ProgettoInformaticaGrafica/src/graphics/text.cpp
@@ -690,7 +691,6 @@ add_executable(ProgettoInformaticaGrafica
         ProgettoInformaticaGrafica/src/imgui/imstb_rectpack.h
         ProgettoInformaticaGrafica/src/imgui/imstb_textedit.h
         ProgettoInformaticaGrafica/src/imgui/imstb_truetype.h
-        ProgettoInformaticaGrafica/src/imgui/main.cpp
         ProgettoInformaticaGrafica/src/io/camera.cpp
         ProgettoInformaticaGrafica/src/io/camera.h
         ProgettoInformaticaGrafica/src/io/joystick.cpp
@@ -709,9 +709,12 @@ add_executable(ProgettoInformaticaGrafica
         ProgettoInformaticaGrafica/src/scenes/menu.h
         ProgettoInformaticaGrafica/src/scenes/scene.cpp
         ProgettoInformaticaGrafica/src/scenes/scene.h
-        ProgettoInformaticaGrafica/src/gamescene.cpp
-        ProgettoInformaticaGrafica/src/gamescene.h
         ProgettoInformaticaGrafica/src/glad.c
-        ProgettoInformaticaGrafica/src/main.cpp
-        ProgettoInformaticaGrafica/src/scenemanager.cpp
-        ProgettoInformaticaGrafica/src/scenemanager.h)
+        ProgettoInformaticaGrafica/src/main.cpp)
+
+# Prebuilt x64 MSVC debug libraries (see ProgettoInformaticaGrafica.vcxproj, Debug|x64)
+target_link_libraries(ProgettoInformaticaGrafica PRIVATE
+        ${CMAKE_SOURCE_DIR}/Linking/lib/freetype/freetype.lib
+        ${CMAKE_SOURCE_DIR}/Linking/lib/assimp/assimp-vc142-mtd.lib
+        ${CMAKE_SOURCE_DIR}/Linking/lib/GLFW/glfw3.lib
+        opengl32)
